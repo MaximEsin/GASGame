@@ -17,6 +17,7 @@ class GASGAME_API AGAS_EnemyCharacter : public AGAS_BaseCharacter
 public:
 	AGAS_EnemyCharacter();
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
+	virtual UAttributeSet* GetAttributeSet() const override;
 
 protected:
 	virtual void BeginPlay() override;
@@ -25,5 +26,6 @@ private:
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UAbilitySystemComponent> AbilitySystemComponent;
 
+	UPROPERTY()
 	TObjectPtr<UAttributeSet> AttributeSet;
 };

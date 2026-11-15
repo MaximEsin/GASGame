@@ -11,7 +11,7 @@ public class GASGame : ModuleRules
         // Allow includes relative to module root, e.g. #include "Characters/GAS_BaseCharacter.h"
         PublicIncludePaths.Add(ModuleDirectory);
 
-        PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "GameplayAbilities", "GameplayTasks", "GameplayTags" });
+        PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "GameplayAbilities", "GameplayTasks", "GameplayTags", "UMG" });
 
         PrivateDependencyModuleNames.AddRange(new string[] { });
     }

@@ -8,6 +8,8 @@
 #include "Abilities/GameplayAbility.h"
 #include "GAS_BaseCharacter.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FASCInitialized, UAbilitySystemComponent*, ASC, UAttributeSet*, AS);
+
 UCLASS(Abstract)
 class GASGAME_API AGAS_BaseCharacter : public ACharacter, public IAbilitySystemInterface
 {
@@ -16,6 +18,10 @@ class GASGAME_API AGAS_BaseCharacter : public ACharacter, public IAbilitySystemI
 public:
 	AGAS_BaseCharacter();
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
+	virtual UAttributeSet* GetAttributeSet() const { return nullptr; };
+
+	UPROPERTY(BlueprintAssignable)
+	FASCInitialized OnASCInitialized;
 
 protected:
 	void GiveStartupAbilities();

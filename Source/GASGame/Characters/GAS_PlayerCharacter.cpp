@@ -53,6 +53,7 @@ void AGAS_PlayerCharacter::PossessedBy(AController* NewController)
 	if (!IsValid(GetAbilitySystemComponent()) || !HasAuthority()) return;
 
 	GetAbilitySystemComponent()->InitAbilityActorInfo(GetPlayerState(), this);
+	OnASCInitialized.Broadcast(GetAbilitySystemComponent(), GetAttributeSet());
 	GiveStartupAbilities();
 	InitializeAttributes();
 }
@@ -64,4 +65,13 @@ void AGAS_PlayerCharacter::OnRep_PlayerState()
 	if (!IsValid(GetAbilitySystemComponent())) return;
 
 	GetAbilitySystemComponent()->InitAbilityActorInfo(GetPlayerState(), this);
+	OnASCInitialized.Broadcast(GetAbilitySystemComponent(), GetAttributeSet());
+}
+
+UAttributeSet* AGAS_PlayerCharacter::GetAttributeSet() const
+{
+	AGAS_PlayerState* GASPlayerState = Cast<AGAS_PlayerState>(GetPlayerState());
+	if (!IsValid(GASPlayerState)) return nullptr;
+
+	return GASPlayerState->GetAttributeSet();
 }

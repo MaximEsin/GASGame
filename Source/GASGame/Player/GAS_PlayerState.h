@@ -19,9 +19,12 @@ public:
 	AGAS_PlayerState();
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 
+	UAttributeSet* GetAttributeSet() const { return AttributeSet; };
+
 private:
 	UPROPERTY(VisibleAnywhere, Category = "GAS|Abilities")
 	TObjectPtr<UAbilitySystemComponent> AbilitySystemComponent;
 
+	UPROPERTY()
 	TObjectPtr<UAttributeSet> AttributeSet;
 };
