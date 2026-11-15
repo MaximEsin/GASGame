@@ -54,6 +54,7 @@ void AGAS_PlayerCharacter::PossessedBy(AController* NewController)
 
 	GetAbilitySystemComponent()->InitAbilityActorInfo(GetPlayerState(), this);
 	GiveStartupAbilities();
+	InitializeAttributes();
 }
 
 void AGAS_PlayerCharacter::OnRep_PlayerState()

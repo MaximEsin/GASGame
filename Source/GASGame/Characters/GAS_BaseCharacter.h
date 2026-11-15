@@ -19,8 +19,12 @@ public:
 
 protected:
 	void GiveStartupAbilities();
+	void InitializeAttributes() const;
 
 private:
 	UPROPERTY(EditDefaultsOnly, Category = "GAS|Abilities")
 	TArray<TSubclassOf<UGameplayAbility>> StartupAbilities;
+
+	UPROPERTY(EditDefaultsOnly, Category = "GAS|Effects")
+	TSubclassOf<UGameplayEffect> InitializeAttributesEffect;
 };
