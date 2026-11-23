@@ -39,4 +39,9 @@ void AGAS_EnemyCharacter::BeginPlay()
 
 	GiveStartupAbilities();
 	InitializeAttributes();
+
+	UGAS_AttributeSet* GASAttributeSet = Cast<UGAS_AttributeSet>(GetAttributeSet());
+	if (!IsValid(GASAttributeSet)) return;
+
+	GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(GASAttributeSet->GetHealthAttribute()).AddUObject(this, &ThisClass::OnHealthChanged);
 }

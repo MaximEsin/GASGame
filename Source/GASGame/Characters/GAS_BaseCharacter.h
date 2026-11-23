@@ -8,6 +8,8 @@
 #include "Abilities/GameplayAbility.h"
 #include "GAS_BaseCharacter.generated.h"
 
+struct FOnAttributeChangeData;
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FASCInitialized, UAbilitySystemComponent*, ASC, UAttributeSet*, AS);
 
 UCLASS(Abstract)
@@ -17,15 +19,25 @@ class GASGAME_API AGAS_BaseCharacter : public ACharacter, public IAbilitySystemI
 
 public:
 	AGAS_BaseCharacter();
+	virtual void GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const override;
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 	virtual UAttributeSet* GetAttributeSet() const { return nullptr; };
 
 	UPROPERTY(BlueprintAssignable)
 	FASCInitialized OnASCInitialized;
 
+	bool IsAlive() const { return bAlive; };
+	void SetAlive(bool bAliveStatus) { bAlive = bAliveStatus; };
+
+	UFUNCTION(BlueprintCallable, Category = "GAS|Death")
+	virtual void HandleRespawn();
+
 protected:
 	void GiveStartupAbilities();
 	void InitializeAttributes() const;
+
+	void OnHealthChanged(const FOnAttributeChangeData& AttributeChangeData);
+	virtual void HandleDeath();
 
 private:
 	UPROPERTY(EditDefaultsOnly, Category = "GAS|Abilities")
@@ -33,4 +45,7 @@ private:
 
 	UPROPERTY(EditDefaultsOnly, Category = "GAS|Effects")
 	TSubclassOf<UGameplayEffect> InitializeAttributesEffect;
+
+	UPROPERTY(BlueprintReadOnly, meta = (AllowPrivateAccess = "true"), Replicated)
+	bool bAlive = true;
 };

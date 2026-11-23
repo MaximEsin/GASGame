@@ -7,6 +7,7 @@
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Player/GAS_PlayerState.h"
+#include "AbilitySystem/GAS_AttributeSet.h"
 #include "AbilitySystemComponent.h"
 
 AGAS_PlayerCharacter::AGAS_PlayerCharacter()
@@ -56,6 +57,11 @@ void AGAS_PlayerCharacter::PossessedBy(AController* NewController)
 	OnASCInitialized.Broadcast(GetAbilitySystemComponent(), GetAttributeSet());
 	GiveStartupAbilities();
 	InitializeAttributes();
+
+	UGAS_AttributeSet* GASAttributeSet = Cast<UGAS_AttributeSet>(GetAttributeSet());
+	if (!IsValid(GASAttributeSet)) return;
+
+	GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(GASAttributeSet->GetHealthAttribute()).AddUObject(this, &ThisClass::OnHealthChanged);
 }
 
 void AGAS_PlayerCharacter::OnRep_PlayerState()
@@ -66,6 +72,11 @@ void AGAS_PlayerCharacter::OnRep_PlayerState()
 
 	GetAbilitySystemComponent()->InitAbilityActorInfo(GetPlayerState(), this);
 	OnASCInitialized.Broadcast(GetAbilitySystemComponent(), GetAttributeSet());
+
+	UGAS_AttributeSet* GASAttributeSet = Cast<UGAS_AttributeSet>(GetAttributeSet());
+	if (!IsValid(GASAttributeSet)) return;
+
+	GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(GASAttributeSet->GetHealthAttribute()).AddUObject(this, &ThisClass::OnHealthChanged);
 }
 
 UAttributeSet* AGAS_PlayerCharacter::GetAttributeSet() const
