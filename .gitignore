@@ -38,3 +38,7 @@ Thumbs.db
 # Plugin/module specific caches
 Plugins/*/Binaries/
 Plugins/*/Intermediate/
+
+# Third-party Fab asset packs (too large for the repo, see README.md)
+Content/ParagonBoris/
+Content/ParagonMinions/
