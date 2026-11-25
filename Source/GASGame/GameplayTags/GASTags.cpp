@@ -13,6 +13,8 @@ namespace GASTags
 
 	namespace Events
 	{
+		UE_DEFINE_GAMEPLAY_TAG_COMMENT(KillScored, "GASTags.Events.KillScored", "Tag for the Kill Scored Event");
+
 		namespace Enemy
 		{
 			UE_DEFINE_GAMEPLAY_TAG_COMMENT(HitReact, "GASTags.Events.Enemy.HitReact", "Tag for the enemy HitReact Event");

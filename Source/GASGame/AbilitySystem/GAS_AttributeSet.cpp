@@ -2,6 +2,9 @@
 
 
 #include "AbilitySystem/GAS_AttributeSet.h"
+#include "AbilitySystemBlueprintLibrary.h"
+#include "GameplayEffectExtension.h"
+#include "GameplayTags/GASTags.h"
 #include "Net/UnrealNetwork.h"
 
 void UGAS_AttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -19,6 +22,13 @@ void UGAS_AttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Ou
 void UGAS_AttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data)
 {
 	Super::PostGameplayEffectExecute(Data);
+
+	if (Data.EvaluatedData.Attribute == GetHealthAttribute() && GetHealth() <= 0.0f)
+	{
+		FGameplayEventData Payload;
+		Payload.Instigator = Data.Target.GetAvatarActor();
+		UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(Data.EffectSpec.GetEffectContext().GetInstigator(), GASTags::Events::KillScored, Payload);
+	}
 
 	if (!bAttributesInitialized)
 	{
