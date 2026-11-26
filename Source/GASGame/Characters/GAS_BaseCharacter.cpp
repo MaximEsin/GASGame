@@ -5,6 +5,11 @@
 #include "AbilitySystemComponent.h"
 #include "Net/UnrealNetwork.h"
 
+namespace GASGameTags
+{
+	const FName Player = FName("Player");
+};
+
 // Sets default values
 AGAS_BaseCharacter::AGAS_BaseCharacter()
 {

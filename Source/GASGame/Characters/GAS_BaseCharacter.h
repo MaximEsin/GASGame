@@ -10,6 +10,11 @@
 
 struct FOnAttributeChangeData;
 
+namespace GASGameTags
+{
+	extern GASGAME_API const FName Player;
+};
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FASCInitialized, UAbilitySystemComponent*, ASC, UAttributeSet*, AS);
 
 UCLASS(Abstract)

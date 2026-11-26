@@ -37,6 +37,8 @@ AGAS_PlayerCharacter::AGAS_PlayerCharacter()
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>("FollowCamera");
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
+
+	Tags.Add(GASGameTags::Player);
 }
 
 UAbilitySystemComponent* AGAS_PlayerCharacter::GetAbilitySystemComponent() const
