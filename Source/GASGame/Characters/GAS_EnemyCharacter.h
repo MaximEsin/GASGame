@@ -19,6 +19,15 @@ public:
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 	virtual UAttributeSet* GetAttributeSet() const override;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GAS|AI")
+	float AcceptanceRadius{ 500.0f };
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GAS|AI")
+	float MinAttackDelay{ 0.1f };
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GAS|AI")
+	float MaxAttackDelay{ 0.5f };
+
 protected:
 	virtual void BeginPlay() override;
 
