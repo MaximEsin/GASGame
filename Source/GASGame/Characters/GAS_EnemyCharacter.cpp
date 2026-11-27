@@ -2,6 +2,7 @@
 
 
 #include "Characters/GAS_EnemyCharacter.h"
+#include "AIController.h"
 #include "AbilitySystem/GAS_AbilitySystemComponent.h"
 #include "AbilitySystem/GAS_AttributeSet.h"
 
@@ -44,4 +45,13 @@ void AGAS_EnemyCharacter::BeginPlay()
 	if (!IsValid(GASAttributeSet)) return;
 
 	GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(GASAttributeSet->GetHealthAttribute()).AddUObject(this, &ThisClass::OnHealthChanged);
+}
+
+void AGAS_EnemyCharacter::HandleDeath()
+{
+	Super::HandleDeath();
+
+	AAIController* AIController = GetController<AAIController>();
+	if (!IsValid(AIController)) return;
+	AIController->StopMovement();
 }
