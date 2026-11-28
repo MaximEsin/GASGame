@@ -28,6 +28,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GAS|AI")
 	float MaxAttackDelay{ 0.5f };
 
+	UFUNCTION(BlueprintImplementableEvent)
+	float GetTimelineLength();
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void HandleDeath() override;
