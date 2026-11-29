@@ -20,7 +20,7 @@ public:
 	virtual void NotifyActorBeginOverlap(AActor* OtherActor) override;
 
 	UPROPERTY(EditAnywhere, BlueprintReadonly, Category = "GAS|Damage", meta = (ExposeOnSpawn, ClampMin = "0.0"))
-	float Damage{ 10.0f };
+	float Damage{ -10.0f };
 
 	UFUNCTION(BlueprintImplementableEvent, Category = "GAS|Projectile")
 	void SpawnImpactEffects();

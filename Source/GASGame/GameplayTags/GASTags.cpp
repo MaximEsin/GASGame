@@ -2,6 +2,11 @@
 
 namespace GASTags
 {
+	namespace SetByCaller
+	{
+		UE_DEFINE_GAMEPLAY_TAG_COMMENT(Projectile, "GASTags.SetByCaller.Projectile", "Tag for Set by Caller Magnitude for Projectiles");
+	}
+
 	namespace GASAbilities
 	{
 		UE_DEFINE_GAMEPLAY_TAG_COMMENT(Primary, "GASTags.GASAbilities.Primary", "Tag for the Primary ability");
