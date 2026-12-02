@@ -74,6 +74,7 @@ void AGAS_BaseCharacter::HandleRespawn()
 void AGAS_BaseCharacter::ResetAttributes()
 {
 	checkf(IsValid(ResetAttributesEffect), TEXT("ResetAttributesEffect is not set"));
+	if (!IsValid(GetAbilitySystemComponent())) return;
 
 	FGameplayEffectContextHandle EffectContext = GetAbilitySystemComponent()->MakeEffectContext();
 	FGameplayEffectSpecHandle SpecHandle = GetAbilitySystemComponent()->MakeOutgoingSpec(ResetAttributesEffect, 1.0f, EffectContext);
