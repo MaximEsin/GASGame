@@ -8,6 +8,7 @@
 #include "GameFramework/Character.h"
 #include "AbilitySystemComponent.h"
 #include "GameplayTags/GASTags.h"
+#include "Characters/GAS_BaseCharacter.h"
 
 void AGAS_PlayerController::SetupInputComponent()
 {
@@ -37,6 +38,7 @@ void AGAS_PlayerController::SetupInputComponent()
 void AGAS_PlayerController::Jump()
 {
 	if (!IsValid(GetCharacter())) return;
+	if (!IsAlive()) return;
 
 	GetCharacter()->Jump();
 }
@@ -44,6 +46,7 @@ void AGAS_PlayerController::Jump()
 void AGAS_PlayerController::StopJumping()
 {
 	if (!IsValid(GetCharacter())) return;
+	if (!IsAlive()) return;
 
 	GetCharacter()->StopJumping();
 }
@@ -51,6 +54,7 @@ void AGAS_PlayerController::StopJumping()
 void AGAS_PlayerController::Move(const FInputActionValue& Value)
 {
 	if (!IsValid(GetPawn())) return;
+	if (!IsAlive()) return;
 
 	const FVector2D MovementVector = Value.Get<FVector2D>();
 
@@ -65,6 +69,7 @@ void AGAS_PlayerController::Move(const FInputActionValue& Value)
 
 void AGAS_PlayerController::Look(const FInputActionValue& Value)
 {
+	if (!IsAlive()) return;
 	const FVector2D LookAxisVector = Value.Get<FVector2D>();
 
 	AddYawInput(LookAxisVector.X);
@@ -88,8 +93,16 @@ void AGAS_PlayerController::Tertiary()
 
 void AGAS_PlayerController::ActivateAbility(const FGameplayTag& AbilityTag) const
 {
+	if (!IsAlive()) return;
 	UAbilitySystemComponent* ASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(GetPawn());
 	if (!IsValid(ASC)) return;
 
 	ASC->TryActivateAbilitiesByTag(AbilityTag.GetSingleTagContainer());
+}
+
+bool AGAS_PlayerController::IsAlive() const
+{
+	AGAS_BaseCharacter* BaseCharacter = Cast<AGAS_BaseCharacter>(GetPawn());
+	if (!IsValid(BaseCharacter)) return false;
+	return BaseCharacter->IsAlive();
 }
