@@ -54,4 +54,7 @@ public:
 	static TArray<AActor*> HitBoxOverlapTest(AActor* AvatarActor, float HitBoxRadius, float HitBoxForwardOffset = 0.0f, float HitBoxElevationOffset = 0.0f, bool bDrawDebugs = false);
 
 	static void DrawHitBoxDebug(const UObject* WorldContextObject, const FVector& HitBoxLocation, const TArray<FOverlapResult>& OverlapResults, float HitBoxRadius);
+
+	UFUNCTION(BlueprintCallable, Category = "GAS|Abilities")
+	static TArray<AActor*> ApplyKnockback(AActor* AvatarActor, const TArray<AActor*>& HitActors, float InnerRadius, float OuterRadius, float LaunchForceMagnitude, float RotationAngle = 45.0f, bool bDrawDebugs = false);
 };
