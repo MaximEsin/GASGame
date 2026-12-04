@@ -9,6 +9,7 @@
 #include "GAS_BlueprintLibrary.generated.h"
 
 class UGameplayEffect;
+struct FOverlapResult;
 
 UENUM(BlueprintType)
 enum class EHitDirection : uint8
@@ -48,4 +49,9 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	static void SendDamageEventToPlayer(AActor* Target, const TSubclassOf<UGameplayEffect>& DamageEffect, UPARAM(Ref) FGameplayEventData& Payload, const FGameplayTag& DataTag, float Damage, UObject* OptionalParticleSystem = nullptr);
+
+	UFUNCTION(BlueprintCallable, Category = "GAS|Abilities")
+	static TArray<AActor*> HitBoxOverlapTest(AActor* AvatarActor, float HitBoxRadius, float HitBoxForwardOffset = 0.0f, float HitBoxElevationOffset = 0.0f, bool bDrawDebugs = false);
+
+	static void DrawHitBoxDebug(const UObject* WorldContextObject, const FVector& HitBoxLocation, const TArray<FOverlapResult>& OverlapResults, float HitBoxRadius);
 };

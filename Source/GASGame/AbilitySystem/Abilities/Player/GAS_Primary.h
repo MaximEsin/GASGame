@@ -14,20 +14,15 @@ class GASGAME_API UGAS_Primary : public UGAS_GameplayAbility
 
 public:
 	UFUNCTION(BlueprintCallable, Category = "GAS|Abilities")
-	TArray<AActor*> HitBoxOverlapTest();
-
-	UFUNCTION(BlueprintCallable, Category = "GAS|Abilities")
 	void SendHitReactEventToActors(const TArray<AActor*>& ActorsHit);
 
-private:
-	void DrawHitBoxDebug(const FVector& HitBoxLocation, const TArray<FOverlapResult>& OverlapResults) const;
-
-	UPROPERTY(EditDefaultsOnly, Category = "GAS|Abilities")
+protected:
+	UPROPERTY(EditDefaultsOnly, BlueprintReadonly, Category = "GAS|Abilities")
 	float HitBoxRadius = 100.0f;
 
-	UPROPERTY(EditDefaultsOnly, Category = "GAS|Abilities")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadonly, Category = "GAS|Abilities")
 	float HitBoxForwardOffset = 200.0f;
 
-	UPROPERTY(EditDefaultsOnly, Category = "GAS|Abilities")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadonly, Category = "GAS|Abilities")
 	float HitBoxElevationOffset = 20.0f;
 };
