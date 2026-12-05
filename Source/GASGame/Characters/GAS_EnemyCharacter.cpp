@@ -5,6 +5,9 @@
 #include "AIController.h"
 #include "AbilitySystem/GAS_AbilitySystemComponent.h"
 #include "AbilitySystem/GAS_AttributeSet.h"
+#include "Net/UnrealNetwork.h"
+#include "GameplayTags/GASTags.h"
+#include "AbilitySystemBlueprintLibrary.h"
 
 AGAS_EnemyCharacter::AGAS_EnemyCharacter()
 {
@@ -17,6 +20,13 @@ AGAS_EnemyCharacter::AGAS_EnemyCharacter()
 	AttributeSet = CreateDefaultSubobject<UGAS_AttributeSet>("AttributeSet");
 }
 
+void AGAS_EnemyCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	DOREPLIFETIME(ThisClass, bIsBeingLaunched);
+}
+
 UAbilitySystemComponent* AGAS_EnemyCharacter::GetAbilitySystemComponent() const
 {
 	return AbilitySystemComponent;
@@ -25,6 +35,25 @@ UAbilitySystemComponent* AGAS_EnemyCharacter::GetAbilitySystemComponent() const
 UAttributeSet* AGAS_EnemyCharacter::GetAttributeSet() const
 {
 	return AttributeSet;
+}
+
+void AGAS_EnemyCharacter::StopMovementUntilLanded()
+{
+	bIsBeingLaunched = true;
+	AAIController* AIController = GetController<AAIController>();
+	if (!IsValid(AIController)) return;
+	AIController->StopMovement();
+	if (!LandedDelegate.IsAlreadyBound(this, &ThisClass::EnableMovementOnLanded))
+	{
+		LandedDelegate.AddDynamic(this, &ThisClass::EnableMovementOnLanded);
+	}
+}
+
+void AGAS_EnemyCharacter::EnableMovementOnLanded(const FHitResult& Hit)
+{
+	bIsBeingLaunched = false;
+	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, GASTags::Events::Enemy::EndAttack, FGameplayEventData());
+	LandedDelegate.RemoveAll(this);
 }
 
 void AGAS_EnemyCharacter::BeginPlay()

@@ -47,7 +47,10 @@ void UGAS_SearchForTarget::StartSearch()
 
 void UGAS_SearchForTarget::EndAttackEventReceived(FGameplayEventData Payload)
 {
-	StartSearch();
+	if (OwningEnemy.IsValid() && !OwningEnemy->bIsBeingLaunched)
+	{
+		StartSearch();
+	}
 }
 
 void UGAS_SearchForTarget::Search()

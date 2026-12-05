@@ -12,6 +12,7 @@
 #include "Engine/World.h"
 #include "DrawDebugHelpers.h"
 #include "GameFramework/Character.h"
+#include "Characters/GAS_EnemyCharacter.h"
 
 EHitDirection UGAS_BlueprintLibrary::GetHitDirection(const FVector& TargetForward, const FVector& ActorInstigator)
 {
@@ -207,12 +208,17 @@ TArray<AActor*> UGAS_BlueprintLibrary::ApplyKnockback(AActor* AvatarActor, const
 		KnockbackForce.Z = 0.0f;
 
 		const FVector Right = KnockbackForce.RotateAngleAxis(90.0f, FVector::UpVector);
-		KnockbackForce = KnockbackForce.RotateAngleAxis(RotationAngle, Right) * LaunchForce;
+		KnockbackForce = KnockbackForce.RotateAngleAxis(-RotationAngle, Right) * LaunchForce;
 
 		if (bDrawDebugs)
 		{
 			UWorld* World = GEngine->GetWorldFromContextObject(AvatarActor, EGetWorldErrorMode::LogAndReturnNull);
 			DrawDebugDirectionalArrow(World, HitCharacterLocation, HitCharacterLocation + KnockbackForce, 100.0f, FColor::Green, false, 3.0f);
+		}
+
+		if (AGAS_EnemyCharacter* EnemyCharacter = Cast<AGAS_EnemyCharacter>(HitCharacter); IsValid(EnemyCharacter))
+		{
+			EnemyCharacter->StopMovementUntilLanded();
 		}
 
 		HitCharacter->LaunchCharacter(KnockbackForce, true, true);
