@@ -56,7 +56,9 @@ void UGAS_SearchForTarget::EndAttackEventReceived(FGameplayEventData Payload)
 void UGAS_SearchForTarget::Search()
 {
 	const FVector SearchOrigin = GetAvatarActorFromActorInfo()->GetActorLocation();
-	FClosestActorWithTagResult ClosestActorResult = UGAS_BlueprintLibrary::FindClosestActorWithTag(this, SearchOrigin, GASGameTags::Player);
+	if (!OwningEnemy.IsValid()) return;
+
+	FClosestActorWithTagResult ClosestActorResult = UGAS_BlueprintLibrary::FindClosestActorWithTag(this, SearchOrigin, GASGameTags::Player, OwningEnemy->SearchRange);
 
 	TargetBaseCharacter = Cast<AGAS_BaseCharacter>(ClosestActorResult.Actor);
 
